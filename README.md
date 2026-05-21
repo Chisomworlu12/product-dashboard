@@ -2,8 +2,8 @@
 
 A responsive, accessible single-page application built with React and TypeScript that allows operations users to manage and explore products.
 
-🔗 **Live Demo:** [your-vercel-url-here]  
-📦 **Repo:** [https://github.com/Chisomworlu12/product-dashboard.git]
+🔗 **Live Demo:** [product-dashboard-lac.vercel.app]  
+📦 **Repo:** [github.com/Chisomworlu12/product-dashboard.git]
 
 ---
 
@@ -88,15 +88,29 @@ Password: password123
 
 ---
 
+```
 src/
-├── api/ # All API calls (products.ts)
-├── components/ # Reusable UI components
-│ └── ui/ # Spinner, ErrorState, EmptyState
-├── context/ # Auth context provider
-├── hooks/ # React Query hooks + useAuth
-├── pages/ # LoginPage, ProductsPage, ProductDetailPage
-├── router/ # ProtectedRoute
-└── test/ # Vitest + RTL tests
+├── api/              # All API calls (products.ts)
+├── components/       # Reusable UI components
+│   └── ui/           # Spinner, ErrorState, EmptyState
+├── context/          # Auth context provider
+├── hooks/            # React Query hooks + useAuth
+├── pages/            # LoginPage, ProductsPage, ProductDetailPage
+├── router/           # ProtectedRoute
+└── test/             # Vitest + RTL tests
+```
+
+The folder structure follows a strict **separation of concerns** principle:
+
+- **`api/`** — all network calls are centralized here. If the API changes, only one file needs updating.
+- **`components/`** — reusable UI pieces shared across multiple pages. The `ui/` subfolder holds the most generic stateless components (Spinner, ErrorState, EmptyState) with no business logic.
+- **`context/`** — global auth state that needs to be accessible across the entire app, kept separate from components for clarity.
+- **`hooks/`** — all React Query data fetching logic lives here so pages stay clean and don't mix UI with data concerns.
+- **`pages/`** — full page components tied to a route. They compose smaller components together but contain no business logic themselves.
+- **`router/`** — routing utilities like `ProtectedRoute` are isolated so `App.tsx` stays lean and readable.
+- **`test/`** — all tests in one place, easy to locate and run.
+
+> The goal: if you need to find or change something, you should know exactly which folder to look in without searching.
 
 ---
 
